@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="pr-version" content="4">
-<title>Fight for Awareness. January 2027. Sustainable City Plaza, Dubai.</title>
-<meta name="description" content="Fight for Awareness: a night of boxing for autism awareness. Ammar &quot;Young Wolf&quot; Tayel fights for the WBC Youth World title. Sustainable City Plaza, Dubai, January 2027. Free tickets, going live soon.">
+<meta name="pr-version" content="5">
+<title>Fight for Awareness. Boxing for the fights no one sees.</title>
+<meta name="description" content="Fight for Awareness puts real fights, real titles and real crowds behind the causes that need to be seen. With the UAE Boxing Federation.">
 <meta property="og:title" content="Fight for Awareness.">
-<meta property="og:description" content="Boxing for autism awareness. Sustainable City Plaza, Dubai. January 2027. Free tickets.">
+<meta property="og:description" content="Boxing for the fights no one sees. With the UAE Boxing Federation.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#07070A">
 <!-- Draft preview on GitHub Pages: keep out of search results. Remove this line when it goes live on the real domain. -->
@@ -16,12 +16,12 @@
 <link rel="preload" href="assets/fonts/Unbounded-Black.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="tffa.css">
 <style>
-/* TFFA event site, v2. Editorial scroll story (reference: cinematic opener, blur-in titles, chapter index,
-   full-bleed black-and-white photos that turn to colour, a sideways photo strip, a flip to a yellow field).
+/* Fight for Awareness site, v5: about the cause, not one event. Editorial scroll story (cinematic opener, blur-in blocks,
+   chapter index, black-and-white photos, a sideways strip). The first night is one small card near the end.
    Tokens + fonts: tffa.css (docs/16-tffa-brand.md). No flashing anywhere; Calm mode + reduced motion stop all movement. */
 :root{
   --ink:var(--tffa-ink);--y:var(--tffa-yellow);--w:var(--tffa-white);
-  --dim:#8E8E99;--soft:#CFCFD6;--line:#25252D;
+  --dim:#8E8E99;--soft:#CFCFD6;--line:#25252D;--panel:#121217;
   --edge:clamp(20px,5vw,80px);
   color-scheme:dark;
 }
@@ -37,12 +37,12 @@ p{margin:0;line-height:1.55;max-width:56ch}
 .lab{font:800 12px/1 var(--tffa-body);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
 .pill{display:inline-flex;align-items:center;gap:.6em;font:800 12px/1 var(--tffa-body);letter-spacing:.16em;text-transform:uppercase;padding:1em 1.4em;border-radius:99px;background:var(--y);color:var(--ink);text-decoration:none;white-space:nowrap;border:0}
 .pill.ring{background:transparent;color:var(--y);box-shadow:inset 0 0 0 1.5px var(--y)}
-.pill.ink{background:var(--ink);color:var(--y)}
 .pill.off{background:transparent;color:var(--soft);box-shadow:inset 0 0 0 1.5px #FFFFFF33;cursor:default}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
 :focus-visible{outline:3px solid var(--y);outline-offset:3px}
 .fit .ln{display:block;white-space:nowrap;width:max-content}
-.photo{filter:grayscale(var(--g,1)) contrast(1.08)}
+.photo{filter:grayscale(1) contrast(1.08)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
 
 /* Header */
 .top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -84,7 +84,7 @@ p{margin:0;line-height:1.55;max-width:56ch}
   display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.4vh,24px);text-align:center;opacity:var(--t,0);filter:blur(calc((1 - var(--t,0))*22px))}
 .title h1{width:100%}
 .title .narrow{display:none}
-.title .meta{font:800 clamp(11px,1vw,13px)/1.4 var(--tffa-body);letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.title .tag{font:800 clamp(14px,1.5vw,20px)/1.35 var(--tffa-body);color:var(--soft)}
 .title .fed{display:flex;align-items:center;gap:16px;margin-top:clamp(4px,1.2vh,12px);opacity:clamp(0,calc((var(--p,0) - .72)*8),1);transform:translateY(calc(clamp(0,calc(1 - (var(--p,0) - .72)*8),1)*16px))}
 .title .fed img{width:clamp(72px,7vw,108px);height:auto}
 .title .fed span{font:800 clamp(11px,1vw,13px)/1.4 var(--tffa-body);letter-spacing:.22em;text-transform:uppercase;text-align:left}
@@ -105,7 +105,7 @@ p{margin:0;line-height:1.55;max-width:56ch}
 .fedsec h2{width:100%}
 .fedsec p{color:var(--soft);font-size:clamp(16px,1.3vw,20px)}
 
-/* 3. THE BRIEF: words left, portrait right */
+/* 3. THE IDEA: words left, portrait right */
 .brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,6vw,110px);padding:clamp(110px,18vh,200px) var(--edge);min-height:100svh}
 .brief .txt{display:flex;flex-direction:column;gap:26px;max-width:600px}
 .brief h2{width:100%}
@@ -115,55 +115,38 @@ p{margin:0;line-height:1.55;max-width:56ch}
 .portrait img{width:100%;height:118%;object-fit:cover;object-position:50% 20%;transform:translateY(calc(var(--par,0)*1px - 8%))}
 .portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,#07070A00 30%),linear-gradient(0deg,var(--ink) 0,#07070A00 28%)}
 
-/* 3. THE PLAZA: full-bleed, slow push-in, colour returns, one quiet line */
-#plaza{height:240vh;height:240svh}
-#plaza img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.2 - var(--p,0)*.2));filter:grayscale(calc(1 - var(--p,0))) brightness(calc(.45 + var(--p,0)*.25))}
-#plaza .sticky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#07070A55 0,#07070Acc 85%)}
-#plaza .say{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:0 var(--edge);
-  opacity:clamp(0,calc((var(--p,0) - .15)*5),1);filter:blur(calc(clamp(0,calc(1 - (var(--p,0) - .15)*5),1)*14px))}
-#plaza h2{width:min(84vw,980px)}
-#plaza .lab{color:var(--soft)}
+/* 4. THE STATEMENT: lights up word by word as you scroll */
+#read{height:230vh;height:230svh}
+#read .sticky{display:flex;align-items:center;padding:0 var(--edge)}
+.scrub{font:900 clamp(26px,4.3vw,64px)/1.12 var(--tffa-display);text-transform:uppercase;max-width:1250px;margin:0}
+.scrub .wd{color:#2A2A33;transition:color .25s}
+.scrub .wd.on{color:var(--w)}
+.scrub .wd.on.k{color:var(--y)}
 
-/* Chapter openers */
+/* 5. FOUR PIECES: the glove's four pieces are the four parts of the idea; each slots into the glove as it passes the middle */
+#pieces .sticky{display:flex;align-items:center}
+.track{display:flex;align-items:stretch;gap:clamp(20px,3vw,44px);padding:0 var(--edge);will-change:transform}
+.track .cap{flex:none;width:clamp(280px,34vw,520px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.track .cap h3{font-size:clamp(34px,4.4vw,72px)}
+.track .cap svg{width:clamp(150px,16vw,240px);height:auto;overflow:visible}
+.card{flex:none;width:clamp(280px,28vw,420px);min-height:min(68svh,580px);background:var(--panel);border-radius:28px;box-shadow:inset 0 0 0 1px var(--line);
+  padding:clamp(24px,2.4vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.card svg{width:clamp(120px,11vw,170px);height:auto;overflow:visible}
+.card .pz{transform-box:fill-box;transform-origin:50% 50%;transform:translate(calc(var(--x)*var(--d,0)*1.4px),calc(var(--y2)*var(--d,0)*1.4px)) rotate(calc(var(--x)*var(--d,0)*.12deg))}
+.card .txt{display:flex;flex-direction:column;gap:14px}
+.card h3{font-size:clamp(30px,3vw,50px)}
+.card p{color:var(--soft);font-size:clamp(15px,1.1vw,17px)}
+
+/* 6. THE FIRST CAUSE */
 .opener{padding:clamp(120px,20vh,220px) var(--edge) clamp(50px,8vh,90px);display:flex;flex-direction:column;gap:26px}
 .opener h2{width:min(100%,1050px)}
 .opener p{color:var(--soft);font-size:clamp(16px,1.3vw,20px)}
-
-/* 4. THE CAUSE: staggered list */
 .stagger{padding:0 var(--edge) clamp(60px,10vh,120px);display:flex;flex-direction:column;gap:clamp(60px,11vh,120px);max-width:1300px}
 .stagger .it{display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;padding-top:22px;border-top:1.5px solid var(--line)}
 .stagger .it:nth-child(even){margin-left:auto;margin-right:clamp(0px,8vw,120px)}
 .stagger .it:nth-child(3){margin-left:clamp(0px,10vw,160px)}
 .stagger h3{font-size:clamp(28px,3.4vw,52px)}
 .stagger p{color:var(--soft);font-size:clamp(15px,1.2vw,18px)}
-.statement{padding:clamp(80px,16vh,180px) var(--edge);display:flex;justify-content:center;text-align:center}
-.statement p{font:900 clamp(24px,3.3vw,48px)/1.15 var(--tffa-display);text-transform:uppercase;max-width:24ch;color:var(--soft)}
-.statement p b{color:var(--y);font-weight:900}
-
-/* 5. THE MAIN EVENT: pinned portrait turns to colour as the story builds */
-#main{height:330vh;height:330svh}
-#main .sticky{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(24px,5vw,90px);padding:80px var(--edge) 40px}
-#main .txt{display:flex;flex-direction:column;gap:clamp(16px,2.6vh,28px);min-width:0}
-#main h2{width:min(100%,760px)}
-.step{opacity:0;filter:blur(12px);transform:translateY(26px);transition:opacity .8s,filter .8s,transform .8s cubic-bezier(.2,1,.3,1)}
-.step.on{opacity:1;filter:none;transform:none}
-.name{display:flex;align-items:center;gap:18px;font:900 clamp(18px,2vw,30px)/1.1 var(--tffa-display);text-transform:uppercase}
-.name img{width:clamp(48px,5vw,72px);height:auto}
-#main .lead{color:var(--soft);font-size:clamp(16px,1.35vw,20px)}
-#main .shot{position:relative;height:min(84svh,880px);overflow:hidden;border-radius:4px}
-#main .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform:scale(calc(1.12 - var(--p,0)*.12))}
-#main .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07070Acc 0,#07070A00 35%)}
-
-/* 6. THE STRIP: photos and lines pass sideways */
-#strip .sticky{display:flex;align-items:center}
-.track{display:flex;align-items:center;gap:clamp(30px,5vw,80px);padding:0 var(--edge);will-change:transform}
-.track figure{margin:0;flex:none;width:clamp(260px,30vw,460px);height:min(70svh,640px);overflow:hidden;border-radius:4px}
-.track figure img{width:100%;height:100%;object-fit:cover}
-.track .cap{flex:none;width:clamp(260px,34vw,520px)}
-.track .cap h3{font-size:clamp(30px,4vw,64px)}
-.track .cap .lab{display:block;margin-bottom:18px}
-
-/* 7. THE NINE MINUTES */
 #quiet{height:330vh;height:330svh}
 #quiet .sticky{display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3.2vh,34px);padding:90px var(--edge) 50px;
   background:radial-gradient(ellipse at 50% 120%,rgba(250,201,3,calc(var(--p,0)*.24)) 0,rgba(250,201,3,0) 62%),var(--ink)}
@@ -173,23 +156,28 @@ p{margin:0;line-height:1.55;max-width:56ch}
 .flat{width:100%;height:clamp(60px,10vh,110px);display:block}
 .flat path{fill:none;stroke:var(--y);stroke-width:4;stroke-linecap:round}
 
-/* 8. THE NIGHT + TICKETS: a round-cornered panel slides up, lit warm from the top edge (the light left on after the nine minutes) */
-.sheet{position:relative;background:radial-gradient(ellipse 75% 45% at 50% 0,#FAC90321,#FAC90000 72%),#121217;color:var(--w);border-radius:clamp(28px,4vw,64px);box-shadow:inset 0 1px 0 #FAC90340,inset 0 0 0 1px var(--line)}
-#night{padding:clamp(140px,22vh,240px) var(--edge) clamp(60px,10vh,110px)}
-#night h2{width:100%;margin:22px 0 clamp(50px,9vh,90px)}
-.rows{border-top:1.5px solid #FFFFFF40}
-.row{display:grid;grid-template-columns:minmax(120px,.6fr) minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:clamp(20px,3vh,30px) 0;border-bottom:1.5px solid var(--line)}
-.row .disp{font-size:clamp(22px,2.6vw,40px)}
-.row p{color:var(--soft);font-size:clamp(14px,1.1vw,17px)}
-#tickets{padding:clamp(80px,14vh,160px) var(--edge) clamp(120px,20vh,220px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,5vw,80px);align-items:center}
-#tickets .l{display:flex;flex-direction:column;gap:clamp(20px,3vh,30px);min-width:0}
-#tickets h2{width:100%}
-#tickets p{font-size:clamp(16px,1.35vw,20px);color:var(--soft)}
-#tickets .glv{width:clamp(150px,20vw,300px);height:auto}
-@media (min-width:901px){#night,#tickets,.fedsec{padding-right:calc(var(--edge) + 70px)}}
+/* 7. THE FIRST NIGHT: one small card, not the headline */
+#night{padding:clamp(90px,14vh,160px) var(--edge) 0}
+.fn{display:grid;grid-template-columns:minmax(180px,300px) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;max-width:1100px;
+  background:radial-gradient(ellipse 70% 60% at 0 0,#FAC90314,#FAC90000 70%),var(--panel);border-radius:28px;box-shadow:inset 0 0 0 1px var(--line);padding:clamp(22px,3vw,40px)}
+.fn img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:16px}
+.fn .txt{display:flex;flex-direction:column;gap:18px;min-width:0}
+.fn h3{font-size:clamp(22px,2.2vw,32px)}
+.mini{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;margin:0;font-size:clamp(14px,1.1vw,16px)}
+.mini dt{font:800 11px/1.6 var(--tffa-body);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.mini dd{margin:0;color:var(--soft)}
+.mini dd b{color:var(--w)}
 
-/* 9. PARTNERS + FOOTER (back to ink) */
-.partners{padding:clamp(90px,14vh,150px) 0 clamp(70px,10vh,110px);display:flex;flex-direction:column;gap:34px}
+/* 8. JOIN THE FIGHT */
+#join{padding:clamp(120px,20vh,220px) var(--edge) clamp(110px,18vh,200px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,5vw,80px);align-items:center}
+#join .l{display:flex;flex-direction:column;gap:clamp(20px,3vh,30px);min-width:0}
+#join h2{width:100%}
+#join p{font-size:clamp(16px,1.35vw,20px);color:var(--soft)}
+#join .glv{width:clamp(150px,20vw,300px);height:auto}
+@media (min-width:901px){#join,.fedsec{padding-right:calc(var(--edge) + 70px)}}
+
+/* 9. PARTNERS + FOOTER */
+.partners{padding:clamp(40px,8vh,90px) 0 clamp(70px,10vh,110px);display:flex;flex-direction:column;gap:34px}
 .partners .lab{padding:0 var(--edge)}
 .logos{overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
 .logos .strip{display:flex;width:max-content;align-items:center;animation:mq 30s linear infinite}
@@ -205,16 +193,15 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 /* Calm mode (button, or the device asks for less motion): no pinning, no smooth scroll, nothing moves. */
 .calm-on .scene{height:auto!important}
 .calm-on .sticky{position:relative;height:auto;min-height:100svh}
-.calm-on #strip .sticky{min-height:0;padding:60px 0}
-.calm-on .track{flex-wrap:wrap;justify-content:center;transform:none!important;row-gap:50px}
-.calm-on .step{opacity:1;filter:none;transform:none;transition:none}
+.calm-on #read .sticky,.calm-on #pieces .sticky{min-height:0;padding-top:80px;padding-bottom:80px}
+.calm-on .track{flex-wrap:wrap;justify-content:center;transform:none!important;row-gap:24px}
 .calm-on [data-focus]{opacity:1;filter:none;transform:none}
 .calm-on .cue{display:none}
 .calm-on .logos .strip{animation:none;width:auto;justify-content:center}
 .calm-on .logos .set[aria-hidden]{display:none}
 .calm-on .logos{-webkit-mask:none;mask:none}
 .calm-on .logos .set{flex-wrap:wrap;justify-content:center;padding:0 var(--edge);row-gap:40px}
-.calm-on body,.calm-on .chap a span,.calm-on .chap a i{transition:none}
+.calm-on .chap a span,.calm-on .chap a i,.calm-on .scrub .wd{transition:none}
 
 @media (max-width:900px){
   .chap{display:none}
@@ -223,15 +210,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   .title .wide{display:none}.title .narrow{display:block;width:78vw}
   .brief{grid-template-columns:1fr}
   .portrait{height:62svh;order:-1}
-  #main .sticky{grid-template-columns:1fr;align-content:center;gap:18px;padding-top:70px}
-  #main .shot{height:36svh;order:-1}
   .qrow{grid-template-columns:1fr}
-  .row{grid-template-columns:1fr;gap:6px}
-  #tickets{grid-template-columns:1fr}
-  #tickets .glv{order:-1;width:110px}
+  .fn{grid-template-columns:1fr}.fn img{max-width:240px}
+  #join{grid-template-columns:1fr}
+  #join .glv{order:-1;width:110px}
   .brand span{display:none}
-  .track figure{width:66vw;height:58svh}
-  .track .cap{width:74vw}
+  .card{width:78vw;min-height:62svh}
+  .track .cap{width:78vw}
 }
 @media (max-width:520px){ .top .pill{display:none} }
 @media (max-height:760px){ .everyone{display:none} }
@@ -239,63 +224,68 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 </head>
 <body>
 
+<!-- The puzzle glove, defined once and reused (opening film, the four pieces). #g-orig = assets/tffa-glove.svg exactly as drawn;
+     #p-* = its four pieces cut along the drawing's seams. Never recolour or redraw. -->
+<svg class="defs" aria-hidden="true" focusable="false"><defs>
+  <path id="gshape" d="M 384,867 C 365,867 357,856 357,836 L 357,715 L 392,715 A 4.5,4.5 0 0 0 392,706 L 351,706 C 288,650 220,578 183,505 C 161,458 156,390 169,352 C 182,315 228,312 243,318 C 240,295 234,265 243,235 C 256,188 302,152 372,133 C 432,118 492,118 548,121 C 662,128 765,168 812,252 C 846,315 844,412 828,478 C 808,560 765,652 712,706 L 669,706 A 4.5,4.5 0 0 0 669,715 L 712,715 L 712,836 C 712,856 702,867 684,867 Z"/>
+  <clipPath id="gc"><use href="#gshape"/></clipPath>
+  <g id="p-yellow" clip-path="url(#gc)"><path fill="#FAC903" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" d="M 100,510 L 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482 C 568,530 575,585 553,626 C 542,642 522,633 505,625 C 468,608 434,635 432,676 C 430,715 462,748 502,732 C 520,722 538,710 552,725 C 573,755 574,820 562,885 L 562,920 L 100,920 Z"/></g>
+  <g id="p-blue" clip-path="url(#gc)"><path fill="#214198" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" d="M 562,920 L 562,885 C 574,820 573,755 552,725 C 538,710 520,722 502,732 C 462,748 430,715 432,676 C 434,635 468,608 505,625 C 522,633 542,642 553,626 C 575,585 568,530 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454 L 920,454 L 920,920 Z"/></g>
+  <g id="p-green" clip-path="url(#gc)"><path fill="#22A94B" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" d="M 538,60 L 538,105 C 528,145 524,192 538,222 C 548,240 568,228 586,220 C 624,202 660,230 661,270 C 662,308 632,344 592,326 C 572,316 554,302 540,318 C 516,358 518,425 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454 L 920,454 L 920,60 Z"/></g>
+  <g id="p-red" clip-path="url(#gc)"><path fill="#E9202A" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" d="M 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482 C 518,425 516,358 540,318 C 554,302 572,316 592,326 C 632,344 662,308 661,270 C 660,230 624,202 586,220 C 568,228 548,240 538,222 C 524,192 528,145 538,105 L 140,105 Z"/><path fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" d="M 236,314 C 276,317 293,342 300,373"/></g>
+  <g id="g-orig" clip-path="url(#gc)">
+    <rect x="0" y="0" width="1000" height="1000" fill="#FAC903"/>
+    <path d="M 562,885 C 574,820 573,755 552,725 C 538,710 520,722 502,732 C 462,748 430,715 432,676 C 434,635 468,608 505,625 C 522,633 542,642 553,626 C 575,585 568,530 540,482 L 920,440 L 920,920 Z" fill="#214198"/>
+    <path d="M 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454 L 920,80 L 500,80 Z" fill="#22A94B"/>
+    <path d="M 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482 C 518,425 516,358 540,318 C 554,302 572,316 592,326 C 632,344 662,308 661,270 C 660,230 624,202 586,220 C 568,228 548,240 538,222 C 524,192 528,145 538,105 L 140,105 Z" fill="#E9202A"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 538,105 C 528,145 524,192 538,222 C 548,240 568,228 586,220 C 624,202 660,230 661,270 C 662,308 632,344 592,326 C 572,316 554,302 540,318 C 516,358 518,425 540,482"/>
+      <path d="M 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482"/>
+      <path d="M 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454"/>
+      <path d="M 540,482 C 568,530 575,585 553,626 C 542,642 522,633 505,625 C 468,608 434,635 432,676 C 430,715 462,748 502,732 C 520,722 538,710 552,725 C 573,755 574,820 562,885"/>
+      <path d="M 236,314 C 276,317 293,342 300,373"/>
+    </g>
+  </g>
+</defs></svg>
+
 <header class="top">
   <a class="brand" href="#intro"><img src="assets/tffa-glove.svg" alt=""><span>Fight for Awareness.</span></a>
   <div class="acts">
     <button class="calm" id="calm" aria-pressed="false" title="Stops all movement on this page"><i></i>Calm mode</button>
-    <a class="pill" href="#tickets">Free tickets</a>
+    <a class="pill" href="#join">Join the fight</a>
   </div>
 </header>
 
 <nav aria-label="Chapters"><ul class="chap" id="chap">
   <li><a href="#intro"><span>Start</span><i></i></a></li>
   <li><a href="#federation"><span>Federation</span><i></i></a></li>
-  <li><a href="#brief"><span>The fight</span><i></i></a></li>
-  <li><a href="#cause"><span>The cause</span><i></i></a></li>
-  <li><a href="#main"><span>Main event</span><i></i></a></li>
-  <li><a href="#quiet"><span>Nine minutes</span><i></i></a></li>
-  <li><a href="#night"><span>The night</span><i></i></a></li>
-  <li><a href="#tickets"><span>Tickets</span><i></i></a></li>
+  <li><a href="#idea"><span>The idea</span><i></i></a></li>
+  <li><a href="#pieces"><span>Four pieces</span><i></i></a></li>
+  <li><a href="#cause"><span>First cause</span><i></i></a></li>
+  <li><a href="#night"><span>First night</span><i></i></a></li>
+  <li><a href="#join"><span>Join</span><i></i></a></li>
 </ul></nav>
 
 <main>
 
 <!-- 1. OPENING FILM -->
-<section class="scene" id="intro" data-scene>
+<section class="scene" id="intro">
   <div class="sticky">
     <div class="glove" aria-hidden="true">
-      <!-- The puzzle glove. .pieces = the four pieces cut along the drawing's seams for the fly-in;
-           .orig = assets/tffa-glove.svg exactly as drawn, shown once they lock. Never recolour or redraw. -->
       <svg viewBox="150 95 700 785">
-        <defs>
-          <clipPath id="gc"><path d="M 384,867 C 365,867 357,856 357,836 L 357,715 L 392,715 A 4.5,4.5 0 0 0 392,706 L 351,706 C 288,650 220,578 183,505 C 161,458 156,390 169,352 C 182,315 228,312 243,318 C 240,295 234,265 243,235 C 256,188 302,152 372,133 C 432,118 492,118 548,121 C 662,128 765,168 812,252 C 846,315 844,412 828,478 C 808,560 765,652 712,706 L 669,706 A 4.5,4.5 0 0 0 669,715 L 712,715 L 712,836 C 712,856 702,867 684,867 Z"/></clipPath>
-        </defs>
-        <g class="pieces" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
-          <g class="pc" style="--x:-100;--y2:90;--r2:-14"><g clip-path="url(#gc)"><path fill="#FAC903" d="M 100,510 L 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482 C 568,530 575,585 553,626 C 542,642 522,633 505,625 C 468,608 434,635 432,676 C 430,715 462,748 502,732 C 520,722 538,710 552,725 C 573,755 574,820 562,885 L 562,920 L 100,920 Z"/></g></g>
-          <g class="pc" style="--x:95;--y2:105;--r2:12"><g clip-path="url(#gc)"><path fill="#214198" d="M 562,920 L 562,885 C 574,820 573,755 552,725 C 538,710 520,722 502,732 C 462,748 430,715 432,676 C 434,635 468,608 505,625 C 522,633 542,642 553,626 C 575,585 568,530 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454 L 920,454 L 920,920 Z"/></g></g>
-          <g class="pc" style="--x:90;--y2:-110;--r2:-10"><g clip-path="url(#gc)"><path fill="#22A94B" d="M 538,60 L 538,105 C 528,145 524,192 538,222 C 548,240 568,228 586,220 C 624,202 660,230 661,270 C 662,308 632,344 592,326 C 572,316 554,302 540,318 C 516,358 518,425 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454 L 920,454 L 920,60 Z"/></g></g>
-          <g class="pc" style="--x:-110;--y2:-80;--r2:13"><g clip-path="url(#gc)"><path fill="#E9202A" d="M 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482 C 518,425 516,358 540,318 C 554,302 572,316 592,326 C 632,344 662,308 661,270 C 660,230 624,202 586,220 C 568,228 548,240 538,222 C 524,192 528,145 538,105 L 140,105 Z"/><path fill="none" d="M 236,314 C 276,317 293,342 300,373"/></g></g>
+        <g class="pieces">
+          <g class="pc" style="--x:-100;--y2:90;--r2:-14"><use href="#p-yellow"/></g>
+          <g class="pc" style="--x:95;--y2:105;--r2:12"><use href="#p-blue"/></g>
+          <g class="pc" style="--x:90;--y2:-110;--r2:-10"><use href="#p-green"/></g>
+          <g class="pc" style="--x:-110;--y2:-80;--r2:13"><use href="#p-red"/></g>
         </g>
-        <g class="orig" clip-path="url(#gc)">
-          <rect x="0" y="0" width="1000" height="1000" fill="#FAC903"/>
-          <path d="M 562,885 C 574,820 573,755 552,725 C 538,710 520,722 502,732 C 462,748 430,715 432,676 C 434,635 468,608 505,625 C 522,633 542,642 553,626 C 575,585 568,530 540,482 L 920,440 L 920,920 Z" fill="#214198"/>
-          <path d="M 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454 L 920,80 L 500,80 Z" fill="#22A94B"/>
-          <path d="M 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482 C 518,425 516,358 540,318 C 554,302 572,316 592,326 C 632,344 662,308 661,270 C 660,230 624,202 586,220 C 568,228 548,240 538,222 C 524,192 528,145 538,105 L 140,105 Z" fill="#E9202A"/>
-          <g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M 538,105 C 528,145 524,192 538,222 C 548,240 568,228 586,220 C 624,202 660,230 661,270 C 662,308 632,344 592,326 C 572,316 554,302 540,318 C 516,358 518,425 540,482"/>
-            <path d="M 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482"/>
-            <path d="M 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454"/>
-            <path d="M 540,482 C 568,530 575,585 553,626 C 542,642 522,633 505,625 C 468,608 434,635 432,676 C 430,715 462,748 502,732 C 520,722 538,710 552,725 C 573,755 574,820 562,885"/>
-            <path d="M 236,314 C 276,317 293,342 300,373"/>
-          </g>
-        </g>
+        <use class="orig" href="#g-orig"/>
       </svg>
     </div>
     <div class="title">
-      <span class="lab">Boxing for autism awareness</span>
       <h1 class="fit wide"><span class="ln">Fight for <em>awareness.</em></span></h1>
       <h1 class="fit narrow"><span class="ln">Fight for</span><span class="ln"><em>awareness.</em></span></h1>
-      <span class="meta">Sustainable City Plaza, Dubai · January 2027 · Free entry</span>
+      <span class="tag">Boxing for the fights no one sees.</span>
       <div class="fed"><img src="assets/logos/uae-boxing-federation-white.svg" alt=""><span>With the<br>UAE Boxing Federation</span></div>
     </div>
     <div class="cue" aria-hidden="true"><span class="lab">Scroll</span><i></i></div>
@@ -310,40 +300,60 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     <span class="lab">With the</span>
     <h2 class="fit"><span class="ln">UAE Boxing</span><span class="ln"><em>Federation.</em></span></h2>
     <p>Fight for Awareness is held with the UAE Boxing Federation.</p>
-    <p style="color:var(--dim)">A WBC Youth World title fight for one of our own, on home soil.</p>
   </div>
 </section>
 
-<!-- 3. THE BRIEF -->
-<section class="brief" id="brief">
+<!-- 3. THE IDEA -->
+<section class="brief" id="idea">
   <div class="txt" data-focus>
-    <span class="lab">The fight</span>
+    <span class="lab">The idea</span>
     <h2 class="fit"><span class="ln">Some fights are</span><span class="ln">bigger than</span><span class="ln"><em>the ring.</em></span></h2>
-    <p>Raising awareness for the unseen challenges faced by people on the autism spectrum.</p>
-    <p>One night of boxing at <b>Sustainable City Plaza, Dubai</b>, with the <b>UAE Boxing Federation</b>: a <b>WBC Youth World title</b> fight, <b>Noaah</b> live, and nine minutes turned down for two fighters on the autism spectrum. <b>Entry is free.</b></p>
-    <div class="pills"><a class="pill ring" href="#tickets">Free tickets ↓</a></div>
+    <p>Outside the ring, people fight every day and no one sees it.</p>
+    <p>Fight for Awareness puts <b>real fights, real titles and real crowds</b> behind the causes that need to be seen, and builds each night around <b>the people it's for.</b></p>
+    <div class="pills"><a class="pill ring" href="#join">Join the fight ↓</a></div>
   </div>
-  <div class="portrait" data-par><img class="photo" src="assets/photos/ammar-walkout.jpg" alt="Ammar “Young Wolf” Tayel walking out before a fight"></div>
+  <div class="portrait" data-par><img class="photo" src="assets/photos/ammar-walkout.jpg" alt="A boxer walking out before a fight"></div>
 </section>
 
-<!-- 3. THE PLAZA -->
-<section class="scene" id="plaza" data-scene>
+<!-- 4. THE STATEMENT -->
+<section class="scene" id="read">
   <div class="sticky">
-    <img src="assets/photos/plaza.jpg" alt="Sustainable City Plaza, Dubai, set up with a ring">
-    <div class="say">
-      <span class="lab">The venue</span>
-      <h2 class="fit"><span class="ln">Sustainable</span><span class="ln">City Plaza.</span></h2>
-      <span class="lab">Dubai · January 2027</span>
+    <p class="scrub" id="scrub">Every fighter knows what it means to fight for something. We fight so the *fights *no *one *sees get seen.</p>
+  </div>
+</section>
+
+<!-- 5. FOUR PIECES -->
+<section class="scene" id="pieces" aria-label="How it works">
+  <div class="sticky">
+    <div class="track" id="track">
+      <div class="cap"><span class="lab">How it works</span><h3>Four pieces.<br><em>One fight.</em></h3></div>
+      <article class="card">
+        <svg viewBox="150 95 700 785" aria-hidden="true"><use href="#gshape" fill="#FFFFFF10"/><g class="pz" style="--x:-110;--y2:-80"><use href="#p-red"/></g></svg>
+        <div class="txt"><h3>The fight.</h3><p>Real fights with real stakes. The first night has a WBC Youth World title on the line.</p></div>
+      </article>
+      <article class="card">
+        <svg viewBox="150 95 700 785" aria-hidden="true"><use href="#gshape" fill="#FFFFFF10"/><g class="pz" style="--x:-100;--y2:90"><use href="#p-yellow"/></g></svg>
+        <div class="txt"><h3>The cause.</h3><p>Every night stands for a cause, and the people it's for are part of the night, not just the reason for it.</p></div>
+      </article>
+      <article class="card">
+        <svg viewBox="150 95 700 785" aria-hidden="true"><use href="#gshape" fill="#FFFFFF10"/><g class="pz" style="--x:90;--y2:-110"><use href="#p-green"/></g></svg>
+        <div class="txt"><h3>The room.</h3><p>The night changes for the cause: how it looks, how it sounds and how the crowd takes part.</p></div>
+      </article>
+      <article class="card">
+        <svg viewBox="150 95 700 785" aria-hidden="true"><use href="#gshape" fill="#FFFFFF10"/><g class="pz" style="--x:95;--y2:105"><use href="#p-blue"/></g></svg>
+        <div class="txt"><h3>The reach.</h3><p>Broadcast and shared well past the venue, so the message reaches people who weren't in the room.</p></div>
+      </article>
+      <div class="cap"><svg viewBox="150 95 700 785" aria-hidden="true"><use href="#g-orig"/></svg><h3>Everyone <em>in.</em></h3></div>
     </div>
   </div>
 </section>
 
-<!-- 4. THE CAUSE -->
+<!-- 6. THE FIRST CAUSE -->
 <section id="cause">
   <div class="opener">
-    <span class="lab" data-focus>The cause</span>
+    <span class="lab" data-focus>The first cause</span>
     <h2 class="fit" data-focus><span class="ln">A fight night is</span><span class="ln">built on everything</span><span class="ln">that <em>makes it hard.</em></span></h2>
-    <p data-focus>Spaces that feel ordinary to some can be overwhelming to people on the autism spectrum.</p>
+    <p data-focus>Our first cause is autism. For people on the autism spectrum, spaces that feel ordinary to some can be overwhelming.</p>
   </div>
   <div class="stagger">
     <div class="it" data-focus><span class="lab">Sound</span><h3>Noise.</h3><p>What is background noise to one person can overwhelm another.</p></div>
@@ -351,38 +361,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
     <div class="it" data-focus><span class="lab">Crowds</span><h3>A full room.</h3><p>A full room can be more than it looks from the outside.</p></div>
     <div class="it" data-focus><span class="lab">Taking part</span><h3>Every way in.</h3><p>Not everyone takes part the same way. Everyone should be able to.</p></div>
   </div>
-  <div class="statement"><p data-focus>Inclusion begins when we make <b>space for everyone.</b></p></div>
 </section>
 
-<!-- 5. THE MAIN EVENT -->
-<section class="scene" id="main" data-scene>
-  <div class="sticky">
-    <div class="txt">
-      <span class="lab step" data-at="0">The main event</span>
-      <h2 class="fit step" data-at="0"><span class="ln">One of</span><span class="ln"><em>our own.</em></span></h2>
-      <div class="name step" data-at=".3"><img src="assets/logos/young-wolf-white.svg" alt="">Ammar “Young Wolf” Tayel</div>
-      <div class="pills step" data-at=".5"><span class="pill">WBC Youth World title</span><span class="pill ring">Sanctioned by the WBC</span></div>
-      <p class="lead step" data-at=".65">A shot at becoming the first Emirati champion.</p>
-    </div>
-    <div class="shot"><img class="photo" id="mainPhoto" src="assets/photos/ammar-guard.jpg" alt="Ammar “Young Wolf” Tayel in the ring, gloves up"></div>
-  </div>
-</section>
-
-<!-- 6. THE STRIP -->
-<section class="scene" id="strip" data-scene aria-label="Ammar “Young Wolf” Tayel">
-  <div class="sticky">
-    <div class="track" id="track">
-      <div class="cap"><span class="lab">Young Wolf</span><h3>A WBC Youth World title fight.</h3></div>
-      <figure><img class="photo" src="assets/photos/ammar-wink.jpg" alt="Ammar Tayel in the ring"></figure>
-      <div class="cap"><span class="lab">The title</span><h3>Sanctioned by <em>the WBC.</em></h3></div>
-      <figure><img class="photo" src="assets/photos/ammar-back.jpg" alt="Ammar Tayel's Young Wolf waistband"></figure>
-      <div class="cap"><span class="lab">The shot</span><h3>On home <em>soil.</em></h3></div>
-    </div>
-  </div>
-</section>
-
-<!-- 7. THE NINE MINUTES -->
-<section class="scene" id="quiet" data-scene>
+<section class="scene" id="quiet">
   <div class="sticky">
     <span class="lab">The nine minutes</span>
     <div class="timer" id="timer" aria-hidden="true">9:00</div>
@@ -397,35 +378,34 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
   </div>
 </section>
 
-<div class="sheet">
-<!-- 8. THE NIGHT -->
+<!-- 7. THE FIRST NIGHT (small): swap "Tickets going live soon" for the sign-up link once it exists. -->
 <section id="night">
-  <span class="lab" data-focus>The night</span>
-  <h2 class="fit" data-focus><span class="ln">Everyone <em>in.</em></span></h2>
-  <div class="rows">
-    <div class="row" data-focus><span class="lab">When</span><div class="disp">January 2027.</div><p>Date announced soon.</p></div>
-    <div class="row" data-focus><span class="lab">Where</span><div class="disp">Sustainable City Plaza.</div><p>Dubai.</p></div>
-    <div class="row" data-focus><span class="lab">Main event</span><div class="disp">Young Wolf.</div><p>Ammar Tayel, WBC Youth World title.</p></div>
-    <div class="row" data-focus><span class="lab">With</span><div class="disp">UAE Boxing Federation.</div><p>Part of the night.</p></div>
-    <div class="row" data-focus><span class="lab">Live music</span><div class="disp">Noaah.</div><p>Performing on the night.</p></div>
-    <div class="row" data-focus><span class="lab">Entry</span><div class="disp">Free.</div><p>Tickets going live soon.</p></div>
+  <div class="fn" data-focus>
+    <img class="photo" src="assets/photos/ammar-guard.jpg" alt="Ammar “Young Wolf” Tayel in the ring, gloves up">
+    <div class="txt">
+      <span class="lab">The first night</span>
+      <h3>Dubai. <em>January 2027.</em></h3>
+      <dl class="mini">
+        <dt>Where</dt><dd><b>Sustainable City Plaza</b>, Dubai. Date announced soon.</dd>
+        <dt>Main event</dt><dd><b>Ammar “Young Wolf” Tayel</b>, WBC Youth World title.</dd>
+        <dt>With</dt><dd><b>UAE Boxing Federation</b></dd>
+        <dt>Live</dt><dd><b>Noaah</b></dd>
+        <dt>Entry</dt><dd><b>Free.</b> Tickets going live soon.</dd>
+      </dl>
+    </div>
   </div>
 </section>
 
-<!-- TICKETS: swap "Sign-up opens soon" for the sign-up link or form once it exists. -->
-<section id="tickets">
+<!-- 8. JOIN THE FIGHT -->
+<section id="join">
   <div class="l" data-focus>
-    <span class="lab">Tickets</span>
-    <h2 class="fit"><span class="ln">Free tickets.</span><span class="ln"><em>Going live soon.</em></span></h2>
-    <p>Entry is free. Follow us to be first in when sign-up opens.</p>
-    <div class="pills">
-      <a class="pill" href="https://www.instagram.com/awarenessfight/" target="_blank" rel="noopener">Follow @awarenessfight</a>
-      <span class="pill off" aria-disabled="true">Sign-up opens soon</span>
-    </div>
+    <span class="lab">Join the fight</span>
+    <h2 class="fit"><span class="ln">Join the</span><span class="ln"><em>fight.</em></span></h2>
+    <p>Follow Fight for Awareness for the next fight, the next cause and how to be part of it.</p>
+    <div class="pills"><a class="pill" href="https://www.instagram.com/awarenessfight/" target="_blank" rel="noopener">Follow @awarenessfight</a></div>
   </div>
   <img class="glv" src="assets/tffa-glove.svg" alt="" data-focus>
 </section>
-</div>
 
 <!-- 9. PARTNERS (the one moving strip on the page) -->
 <section class="partners" aria-label="Partners">
@@ -463,7 +443,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 <footer>
   <div class="disp fit" aria-label="Fight for Awareness."><span class="ln">Fight for <em>awareness.</em></span></div>
   <div class="row2">
-    <span>Sustainable City Plaza, Dubai · January 2027</span>
+    <span>Boxing for the fights no one sees</span>
     <span><a href="https://www.instagram.com/awarenessfight/" target="_blank" rel="noopener">@awarenessfight</a> · <a href="https://www.instagram.com/poundrrofficial/" target="_blank" rel="noopener">@poundrrofficial</a></span>
   </div>
 </footer>
@@ -472,7 +452,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--y)}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
 <script>
 addEventListener("DOMContentLoaded",function(){
-  var doc=document.documentElement, body=document.body;
+  var doc=document.documentElement;
   var clamp=function(v){return v<0?0:v>1?1:v};
   var ease=function(t){return 1-Math.pow(1-t,3)};
   var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
@@ -488,9 +468,16 @@ addEventListener("DOMContentLoaded",function(){
     });
   }
 
-  var intro=$("#intro"), plaza=$("#plaza"), main=$("#main"), strip=$("#strip"), quiet=$("#quiet"),
-      track=$("#track"), timer=$("#timer"), flat=$("#flat path"), flatSvg=$("#flat"), mainPhoto=$("#mainPhoto");
-  var steps=$$("#main .step"), focus=$$("[data-focus]"), pars=$$("[data-par]"), stripImgs=$$("#strip .photo");
+  /* Statement: one span per word; *word = key word (yellow) */
+  var scrub=$("#scrub");
+  scrub.innerHTML=scrub.textContent.trim().split(/\s+/).map(function(w){
+    var k=w[0]==="*"; return '<span class="wd'+(k?' k':'')+'">'+(k?w.slice(1):w)+'</span>';
+  }).join(" ");
+  var words=$$("#scrub .wd");
+
+  var intro=$("#intro"), read=$("#read"), pieces=$("#pieces"), quiet=$("#quiet"),
+      track=$("#track"), timer=$("#timer"), flat=$("#flat path"), flatSvg=$("#flat");
+  var cards=$$("#pieces .card"), focus=$$("[data-focus]"), pars=$$("[data-par]");
   var chapLinks=$$("#chap a"), chapters=chapLinks.map(function(a){return $(a.getAttribute("href"))});
   var P={q:0};
 
@@ -509,10 +496,10 @@ addEventListener("DOMContentLoaded",function(){
   }
   btn.onclick=function(){setCalm(!calm,true)};
 
-  /* The strip's section is as tall as the sideways distance it travels */
+  /* The four-pieces section is as tall as the sideways distance it travels */
   function layout(){
     fit();
-    strip.style.height=calm?"":(track.scrollWidth-innerWidth+innerHeight)+"px";
+    pieces.style.height=calm?"":(track.scrollWidth-innerWidth+innerHeight)+"px";
   }
 
   var lastQ=-1;
@@ -526,21 +513,16 @@ addEventListener("DOMContentLoaded",function(){
     intro.style.setProperty("--t",t.toFixed(4));
     intro.classList.toggle("locked",a>.995);
 
-    /* Plaza */
-    plaza.style.setProperty("--p",(calm?1:prog(plaza)).toFixed(4));
+    /* Statement */
+    var lit=calm?words.length:Math.round(clamp(prog(read)/.8)*words.length);
+    words.forEach(function(w,i){w.classList.toggle("on",i<lit)});
 
-    /* Main event: story steps, colour comes in at the end */
-    var pm=calm?1:prog(main);
-    main.style.setProperty("--p",pm.toFixed(4));
-    steps.forEach(function(s){s.classList.toggle("on",pm>=+s.dataset.at)});
-    mainPhoto.style.setProperty("--g",(1-clamp((pm-.62)/.3)).toFixed(3));
-
-    /* Strip: sideways, each photo takes its colour at the centre */
-    var ps=calm?0:prog(strip);
+    /* Four pieces: sideways; each piece slots into the glove as its card reaches the middle */
+    var ps=calm?0:prog(pieces);
     track.style.transform=calm?"":"translate3d("+(-ps*(track.scrollWidth-innerWidth)).toFixed(1)+"px,0,0)";
-    stripImgs.forEach(function(im){
-      var r=im.getBoundingClientRect(), d=Math.abs(r.left+r.width/2-innerWidth/2)/(innerWidth/2);
-      im.style.setProperty("--g",calm?0:clamp(d*1.4-.2).toFixed(3));
+    cards.forEach(function(c){
+      var r=c.getBoundingClientRect(), d=Math.abs(r.left+r.width/2-innerWidth/2)/(innerWidth/2);
+      c.style.setProperty("--d",calm?0:clamp(d*1.3-.15).toFixed(3));
     });
 
     /* Nine minutes */
@@ -562,8 +544,7 @@ addEventListener("DOMContentLoaded",function(){
     });
 
     /* Chapter index */
-    var mid=vh/2;
-    var on=-1; chapters.forEach(function(el,i){if(el.getBoundingClientRect().top<=mid)on=i});
+    var mid=vh/2, on=-1; chapters.forEach(function(el,i){if(el.getBoundingClientRect().top<=mid)on=i});
     chapLinks.forEach(function(l,i){l.classList.toggle("on",i===on)});
   }
 
