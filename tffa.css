@@ -1,0 +1,13 @@
+/* TFFA = The Fight for Awareness. Its own brand, built beside POUNDRR's: same flat, loud, all-caps attitude, but the glove's four primaries on black, a wide round face (Unbounded Black) and rounded puzzle shapes instead of POUNDRR's red + oxblood + Juturu. */
+@font-face { font-family: "Unbounded"; font-weight: 900; src: url("assets/fonts/Unbounded-Black.ttf"); }
+@font-face { font-family: "Bricolage"; font-weight: 800; src: url("assets/fonts/Bricolage-ExtraBold.ttf"); }
+:root {
+  --tffa-red: #E9202A;     /* glove red */
+  --tffa-green: #22A94B;   /* glove green */
+  --tffa-yellow: #FAC903;  /* glove yellow: THE accent, headline highlight */
+  --tffa-blue: #214198;    /* glove blue */
+  --tffa-ink: #07070A;     /* the dark field */
+  --tffa-white: #FFFFFF;
+  --tffa-display: "Unbounded", "Arial Black", sans-serif;   /* headlines, 900, ALL CAPS */
+  --tffa-body: "Bricolage", "Helvetica Neue", sans-serif;   /* small copy, 800 */
+}

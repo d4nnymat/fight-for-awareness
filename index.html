@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="pr-version" content="4">
+<title>Fight for Awareness. January 2027. Sustainable City Plaza, Dubai.</title>
+<meta name="description" content="Fight for Awareness: a night of boxing for autism awareness. Ammar &quot;Young Wolf&quot; Tayel fights for the WBC Youth World title. Sustainable City Plaza, Dubai, January 2027. Free tickets, going live soon.">
+<meta property="og:title" content="Fight for Awareness.">
+<meta property="og:description" content="Boxing for autism awareness. Sustainable City Plaza, Dubai. January 2027. Free tickets.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07070A">
+<!-- Draft preview on GitHub Pages: keep out of search results. Remove this line when it goes live on the real domain. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/tffa-glove.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Unbounded-Black.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="tffa.css">
+<style>
+/* TFFA event site, v2. Editorial scroll story (reference: cinematic opener, blur-in titles, chapter index,
+   full-bleed black-and-white photos that turn to colour, a sideways photo strip, a flip to a yellow field).
+   Tokens + fonts: tffa.css (docs/16-tffa-brand.md). No flashing anywhere; Calm mode + reduced motion stop all movement. */
+:root{
+  --ink:var(--tffa-ink);--y:var(--tffa-yellow);--w:var(--tffa-white);
+  --dim:#8E8E99;--soft:#CFCFD6;--line:#25252D;
+  --edge:clamp(20px,5vw,80px);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--ink);color:var(--w);font-family:var(--tffa-body);font-weight:800;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.disp,h1,h2,h3{font-family:var(--tffa-display);font-weight:900;text-transform:uppercase;line-height:.95;margin:0;letter-spacing:-.01em}
+em{font-style:normal;color:var(--y)}
+p{margin:0;line-height:1.55;max-width:56ch}
+.lab{font:800 12px/1 var(--tffa-body);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.pill{display:inline-flex;align-items:center;gap:.6em;font:800 12px/1 var(--tffa-body);letter-spacing:.16em;text-transform:uppercase;padding:1em 1.4em;border-radius:99px;background:var(--y);color:var(--ink);text-decoration:none;white-space:nowrap;border:0}
+.pill.ring{background:transparent;color:var(--y);box-shadow:inset 0 0 0 1.5px var(--y)}
+.pill.ink{background:var(--ink);color:var(--y)}
+.pill.off{background:transparent;color:var(--soft);box-shadow:inset 0 0 0 1.5px #FFFFFF33;cursor:default}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.fit .ln{display:block;white-space:nowrap;width:max-content}
+.photo{filter:grayscale(var(--g,1)) contrast(1.08)}
+
+/* Header */
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px var(--edge);padding-top:max(14px,env(safe-area-inset-top));background:#07070A8c;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 12px/1 var(--tffa-body);letter-spacing:.18em;text-transform:uppercase}
+.brand img{width:24px;height:auto}
+.acts{display:flex;gap:8px;align-items:center}
+.calm{font:800 11px/1 var(--tffa-body);letter-spacing:.16em;text-transform:uppercase;color:inherit;background:transparent;border:0;box-shadow:inset 0 0 0 1.5px #ffffff33;border-radius:99px;padding:1em 1.2em;cursor:pointer;display:inline-flex;align-items:center;gap:.6em}
+.calm i{width:7px;height:7px;border-radius:50%;background:var(--dim)}
+.calm[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--y);color:var(--y)}
+.calm[aria-pressed="true"] i{background:var(--y)}
+
+/* Chapter index (right edge) */
+.chap{position:fixed;right:clamp(14px,2.2vw,34px);top:50%;transform:translateY(-50%);z-index:25;display:flex;flex-direction:column;gap:12px;list-style:none;margin:0;padding:0}
+.chap a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font:800 10px/1 var(--tffa-body);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.chap a span{opacity:0;transform:translateX(6px);transition:opacity .4s,transform .4s}
+.chap a i{display:block;width:14px;height:1.5px;background:currentColor;transition:width .4s}
+.chap a.on{color:var(--w)}.chap a.on span{opacity:1;transform:none}.chap a.on i{width:34px}
+.chap a:hover span{opacity:1;transform:none}
+
+/* Scroll scenes: tall section, sticky screen; the script writes --p (0..1). */
+.scene{position:relative}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+
+/* 1. OPENING FILM: the glove's pieces fly in out of the dark and lock; the name comes into focus. */
+#intro{height:360vh;height:360svh}
+#intro .sticky{background:radial-gradient(ellipse at 50% 42%,#14141A 0,var(--ink) 58%)}
+.glove{position:absolute;left:50%;top:44%;width:min(50svh,68vw,480px);
+  transform:translate(-50%,-50%) translateY(calc(var(--t,0)*-13svh)) scale(calc(1 - var(--t,0)*.42));
+  filter:blur(calc(var(--k,1)*10px));opacity:var(--fi,0)}
+.glove svg{width:100%;height:auto;display:block;overflow:visible}
+.glove .orig{opacity:0}
+.glove .pc{transform-box:fill-box;transform-origin:50% 50%;
+  transform:translate(calc(var(--x)*var(--k,1)*3.2px),calc(var(--y2)*var(--k,1)*3.2px)) rotate(calc(var(--r2)*var(--k,1)*2.4deg)) scale(calc(1 + var(--k,1)*.9))}
+.locked .glove .orig{opacity:1}.locked .glove .pieces{opacity:0}
+.glove::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(closest-side,#FAC90326,#FAC90000);opacity:0;transform:scale(.5);transition:opacity .8s,transform 1.1s cubic-bezier(.2,1.3,.4,1);z-index:-1}
+.locked .glove::before{opacity:1;transform:none}
+.title{position:absolute;left:50%;top:60%;width:min(88vw,1080px);transform:translateX(-50%) scale(calc(1.12 - var(--t,0)*.12));
+  display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.4vh,24px);text-align:center;opacity:var(--t,0);filter:blur(calc((1 - var(--t,0))*22px))}
+.title h1{width:100%}
+.title .narrow{display:none}
+.title .meta{font:800 clamp(11px,1vw,13px)/1.4 var(--tffa-body);letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+.title .fed{display:flex;align-items:center;gap:16px;margin-top:clamp(4px,1.2vh,12px);opacity:clamp(0,calc((var(--p,0) - .72)*8),1);transform:translateY(calc(clamp(0,calc(1 - (var(--p,0) - .72)*8),1)*16px))}
+.title .fed img{width:clamp(72px,7vw,108px);height:auto}
+.title .fed span{font:800 clamp(11px,1vw,13px)/1.4 var(--tffa-body);letter-spacing:.22em;text-transform:uppercase;text-align:left}
+.cue{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;opacity:calc(1 - var(--p,0)*12)}
+.cue i{width:1.5px;height:42px;background:linear-gradient(var(--w),transparent);animation:cue 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.everyone{position:absolute;left:0;right:0;bottom:max(28px,env(safe-area-inset-bottom));text-align:center;font:800 12px/1 var(--tffa-body);letter-spacing:.22em;text-transform:uppercase;color:var(--y);opacity:calc((var(--p,0) - .86)*8)}
+
+/* Focus reveal: blocks sharpen in from below and blur away as they leave the top (script sets --f). */
+[data-focus]{opacity:var(--f,0);filter:blur(calc((1 - var(--f,0))*12px));transform:translateY(calc((1 - var(--fin,0))*40px))}
+
+/* 2. THE FEDERATION: its own beat straight after the opening */
+.fedsec{min-height:100svh;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(30px,7vw,130px);padding:clamp(110px,18vh,200px) var(--edge)}
+.fedsec .mark{position:relative;width:clamp(200px,30vw,440px)}
+.fedsec .mark img{width:100%;height:auto}
+.fedsec .mark::before{content:"";position:absolute;inset:-35%;border-radius:50%;background:radial-gradient(closest-side,#FAC9031c,#FAC90000);z-index:-1}
+.fedsec .txt{display:flex;flex-direction:column;gap:24px;max-width:600px}
+.fedsec h2{width:100%}
+.fedsec p{color:var(--soft);font-size:clamp(16px,1.3vw,20px)}
+
+/* 3. THE BRIEF: words left, portrait right */
+.brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(30px,6vw,110px);padding:clamp(110px,18vh,200px) var(--edge);min-height:100svh}
+.brief .txt{display:flex;flex-direction:column;gap:26px;max-width:600px}
+.brief h2{width:100%}
+.brief p{color:var(--soft);font-size:clamp(15px,1.15vw,18px)}
+.brief p b{color:var(--w)}
+.portrait{position:relative;height:min(88svh,900px);overflow:hidden;border-radius:4px}
+.portrait img{width:100%;height:118%;object-fit:cover;object-position:50% 20%;transform:translateY(calc(var(--par,0)*1px - 8%))}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,#07070A00 30%),linear-gradient(0deg,var(--ink) 0,#07070A00 28%)}
+
+/* 3. THE PLAZA: full-bleed, slow push-in, colour returns, one quiet line */
+#plaza{height:240vh;height:240svh}
+#plaza img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.2 - var(--p,0)*.2));filter:grayscale(calc(1 - var(--p,0))) brightness(calc(.45 + var(--p,0)*.25))}
+#plaza .sticky::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,#07070A55 0,#07070Acc 85%)}
+#plaza .say{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:0 var(--edge);
+  opacity:clamp(0,calc((var(--p,0) - .15)*5),1);filter:blur(calc(clamp(0,calc(1 - (var(--p,0) - .15)*5),1)*14px))}
+#plaza h2{width:min(84vw,980px)}
+#plaza .lab{color:var(--soft)}
+
+/* Chapter openers */
+.opener{padding:clamp(120px,20vh,220px) var(--edge) clamp(50px,8vh,90px);display:flex;flex-direction:column;gap:26px}
+.opener h2{width:min(100%,1050px)}
+.opener p{color:var(--soft);font-size:clamp(16px,1.3vw,20px)}
+
+/* 4. THE CAUSE: staggered list */
+.stagger{padding:0 var(--edge) clamp(60px,10vh,120px);display:flex;flex-direction:column;gap:clamp(60px,11vh,120px);max-width:1300px}
+.stagger .it{display:flex;flex-direction:column;gap:12px;max-width:520px;width:100%;padding-top:22px;border-top:1.5px solid var(--line)}
+.stagger .it:nth-child(even){margin-left:auto;margin-right:clamp(0px,8vw,120px)}
+.stagger .it:nth-child(3){margin-left:clamp(0px,10vw,160px)}
+.stagger h3{font-size:clamp(28px,3.4vw,52px)}
+.stagger p{color:var(--soft);font-size:clamp(15px,1.2vw,18px)}
+.statement{padding:clamp(80px,16vh,180px) var(--edge);display:flex;justify-content:center;text-align:center}
+.statement p{font:900 clamp(24px,3.3vw,48px)/1.15 var(--tffa-display);text-transform:uppercase;max-width:24ch;color:var(--soft)}
+.statement p b{color:var(--y);font-weight:900}
+
+/* 5. THE MAIN EVENT: pinned portrait turns to colour as the story builds */
+#main{height:330vh;height:330svh}
+#main .sticky{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:clamp(24px,5vw,90px);padding:80px var(--edge) 40px}
+#main .txt{display:flex;flex-direction:column;gap:clamp(16px,2.6vh,28px);min-width:0}
+#main h2{width:min(100%,760px)}
+.step{opacity:0;filter:blur(12px);transform:translateY(26px);transition:opacity .8s,filter .8s,transform .8s cubic-bezier(.2,1,.3,1)}
+.step.on{opacity:1;filter:none;transform:none}
+.name{display:flex;align-items:center;gap:18px;font:900 clamp(18px,2vw,30px)/1.1 var(--tffa-display);text-transform:uppercase}
+.name img{width:clamp(48px,5vw,72px);height:auto}
+#main .lead{color:var(--soft);font-size:clamp(16px,1.35vw,20px)}
+#main .shot{position:relative;height:min(84svh,880px);overflow:hidden;border-radius:4px}
+#main .shot img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;transform:scale(calc(1.12 - var(--p,0)*.12))}
+#main .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07070Acc 0,#07070A00 35%)}
+
+/* 6. THE STRIP: photos and lines pass sideways */
+#strip .sticky{display:flex;align-items:center}
+.track{display:flex;align-items:center;gap:clamp(30px,5vw,80px);padding:0 var(--edge);will-change:transform}
+.track figure{margin:0;flex:none;width:clamp(260px,30vw,460px);height:min(70svh,640px);overflow:hidden;border-radius:4px}
+.track figure img{width:100%;height:100%;object-fit:cover}
+.track .cap{flex:none;width:clamp(260px,34vw,520px)}
+.track .cap h3{font-size:clamp(30px,4vw,64px)}
+.track .cap .lab{display:block;margin-bottom:18px}
+
+/* 7. THE NINE MINUTES */
+#quiet{height:330vh;height:330svh}
+#quiet .sticky{display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3.2vh,34px);padding:90px var(--edge) 50px;
+  background:radial-gradient(ellipse at 50% 120%,rgba(250,201,3,calc(var(--p,0)*.24)) 0,rgba(250,201,3,0) 62%),var(--ink)}
+.timer{font:900 clamp(80px,18vw,270px)/.9 var(--tffa-display);color:var(--y);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.qrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,70px);align-items:end}
+.qrow .t{display:flex;flex-direction:column;gap:14px;color:var(--soft);font-size:clamp(15px,1.25vw,19px)}
+.flat{width:100%;height:clamp(60px,10vh,110px);display:block}
+.flat path{fill:none;stroke:var(--y);stroke-width:4;stroke-linecap:round}
+
+/* 8. THE NIGHT + TICKETS: a round-cornered panel slides up, lit warm from the top edge (the light left on after the nine minutes) */
+.sheet{position:relative;background:radial-gradient(ellipse 75% 45% at 50% 0,#FAC90321,#FAC90000 72%),#121217;color:var(--w);border-radius:clamp(28px,4vw,64px);box-shadow:inset 0 1px 0 #FAC90340,inset 0 0 0 1px var(--line)}
+#night{padding:clamp(140px,22vh,240px) var(--edge) clamp(60px,10vh,110px)}
+#night h2{width:100%;margin:22px 0 clamp(50px,9vh,90px)}
+.rows{border-top:1.5px solid #FFFFFF40}
+.row{display:grid;grid-template-columns:minmax(120px,.6fr) minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:baseline;padding:clamp(20px,3vh,30px) 0;border-bottom:1.5px solid var(--line)}
+.row .disp{font-size:clamp(22px,2.6vw,40px)}
+.row p{color:var(--soft);font-size:clamp(14px,1.1vw,17px)}
+#tickets{padding:clamp(80px,14vh,160px) var(--edge) clamp(120px,20vh,220px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,5vw,80px);align-items:center}
+#tickets .l{display:flex;flex-direction:column;gap:clamp(20px,3vh,30px);min-width:0}
+#tickets h2{width:100%}
+#tickets p{font-size:clamp(16px,1.35vw,20px);color:var(--soft)}
+#tickets .glv{width:clamp(150px,20vw,300px);height:auto}
+@media (min-width:901px){#night,#tickets,.fedsec{padding-right:calc(var(--edge) + 70px)}}
+
+/* 9. PARTNERS + FOOTER (back to ink) */
+.partners{padding:clamp(90px,14vh,150px) 0 clamp(70px,10vh,110px);display:flex;flex-direction:column;gap:34px}
+.partners .lab{padding:0 var(--edge)}
+.logos{overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000);mask:linear-gradient(90deg,#0000,#000 12%,#000 88%,#0000)}
+.logos .strip{display:flex;width:max-content;align-items:center;animation:mq 30s linear infinite}
+.logos .set{display:flex;align-items:center;gap:clamp(60px,9vw,140px);padding-right:clamp(60px,9vw,140px)}
+.logos img{height:clamp(34px,4.2vw,54px);width:auto;opacity:.9}
+.logos img.tall{height:clamp(56px,6.8vw,90px)}
+.logos:hover .strip{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-25%)}} /* 4 identical sets: one set per loop */
+footer{padding:clamp(40px,7vh,70px) var(--edge) max(36px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:26px;border-top:1.5px solid var(--line)}
+footer .row2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 30px;color:var(--dim);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+footer a{text-decoration:none}footer a:hover{color:var(--y)}
+
+/* Calm mode (button, or the device asks for less motion): no pinning, no smooth scroll, nothing moves. */
+.calm-on .scene{height:auto!important}
+.calm-on .sticky{position:relative;height:auto;min-height:100svh}
+.calm-on #strip .sticky{min-height:0;padding:60px 0}
+.calm-on .track{flex-wrap:wrap;justify-content:center;transform:none!important;row-gap:50px}
+.calm-on .step{opacity:1;filter:none;transform:none;transition:none}
+.calm-on [data-focus]{opacity:1;filter:none;transform:none}
+.calm-on .cue{display:none}
+.calm-on .logos .strip{animation:none;width:auto;justify-content:center}
+.calm-on .logos .set[aria-hidden]{display:none}
+.calm-on .logos{-webkit-mask:none;mask:none}
+.calm-on .logos .set{flex-wrap:wrap;justify-content:center;padding:0 var(--edge);row-gap:40px}
+.calm-on body,.calm-on .chap a span,.calm-on .chap a i{transition:none}
+
+@media (max-width:900px){
+  .chap{display:none}
+  .fedsec{grid-template-columns:1fr;justify-items:center;text-align:center}.fedsec .txt{align-items:center}.fedsec .mark{width:min(60vw,300px)}
+  .stagger .it,.stagger .it:nth-child(n){margin-left:0;margin-right:0}
+  .title .wide{display:none}.title .narrow{display:block;width:78vw}
+  .brief{grid-template-columns:1fr}
+  .portrait{height:62svh;order:-1}
+  #main .sticky{grid-template-columns:1fr;align-content:center;gap:18px;padding-top:70px}
+  #main .shot{height:36svh;order:-1}
+  .qrow{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr;gap:6px}
+  #tickets{grid-template-columns:1fr}
+  #tickets .glv{order:-1;width:110px}
+  .brand span{display:none}
+  .track figure{width:66vw;height:58svh}
+  .track .cap{width:74vw}
+}
+@media (max-width:520px){ .top .pill{display:none} }
+@media (max-height:760px){ .everyone{display:none} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#intro"><img src="assets/tffa-glove.svg" alt=""><span>Fight for Awareness.</span></a>
+  <div class="acts">
+    <button class="calm" id="calm" aria-pressed="false" title="Stops all movement on this page"><i></i>Calm mode</button>
+    <a class="pill" href="#tickets">Free tickets</a>
+  </div>
+</header>
+
+<nav aria-label="Chapters"><ul class="chap" id="chap">
+  <li><a href="#intro"><span>Start</span><i></i></a></li>
+  <li><a href="#federation"><span>Federation</span><i></i></a></li>
+  <li><a href="#brief"><span>The fight</span><i></i></a></li>
+  <li><a href="#cause"><span>The cause</span><i></i></a></li>
+  <li><a href="#main"><span>Main event</span><i></i></a></li>
+  <li><a href="#quiet"><span>Nine minutes</span><i></i></a></li>
+  <li><a href="#night"><span>The night</span><i></i></a></li>
+  <li><a href="#tickets"><span>Tickets</span><i></i></a></li>
+</ul></nav>
+
+<main>
+
+<!-- 1. OPENING FILM -->
+<section class="scene" id="intro" data-scene>
+  <div class="sticky">
+    <div class="glove" aria-hidden="true">
+      <!-- The puzzle glove. .pieces = the four pieces cut along the drawing's seams for the fly-in;
+           .orig = assets/tffa-glove.svg exactly as drawn, shown once they lock. Never recolour or redraw. -->
+      <svg viewBox="150 95 700 785">
+        <defs>
+          <clipPath id="gc"><path d="M 384,867 C 365,867 357,856 357,836 L 357,715 L 392,715 A 4.5,4.5 0 0 0 392,706 L 351,706 C 288,650 220,578 183,505 C 161,458 156,390 169,352 C 182,315 228,312 243,318 C 240,295 234,265 243,235 C 256,188 302,152 372,133 C 432,118 492,118 548,121 C 662,128 765,168 812,252 C 846,315 844,412 828,478 C 808,560 765,652 712,706 L 669,706 A 4.5,4.5 0 0 0 669,715 L 712,715 L 712,836 C 712,856 702,867 684,867 Z"/></clipPath>
+        </defs>
+        <g class="pieces" stroke="#FFFFFF" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+          <g class="pc" style="--x:-100;--y2:90;--r2:-14"><g clip-path="url(#gc)"><path fill="#FAC903" d="M 100,510 L 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482 C 568,530 575,585 553,626 C 542,642 522,633 505,625 C 468,608 434,635 432,676 C 430,715 462,748 502,732 C 520,722 538,710 552,725 C 573,755 574,820 562,885 L 562,920 L 100,920 Z"/></g></g>
+          <g class="pc" style="--x:95;--y2:105;--r2:12"><g clip-path="url(#gc)"><path fill="#214198" d="M 562,920 L 562,885 C 574,820 573,755 552,725 C 538,710 520,722 502,732 C 462,748 430,715 432,676 C 434,635 468,608 505,625 C 522,633 542,642 553,626 C 575,585 568,530 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454 L 920,454 L 920,920 Z"/></g></g>
+          <g class="pc" style="--x:90;--y2:-110;--r2:-10"><g clip-path="url(#gc)"><path fill="#22A94B" d="M 538,60 L 538,105 C 528,145 524,192 538,222 C 548,240 568,228 586,220 C 624,202 660,230 661,270 C 662,308 632,344 592,326 C 572,316 554,302 540,318 C 516,358 518,425 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454 L 920,454 L 920,60 Z"/></g></g>
+          <g class="pc" style="--x:-110;--y2:-80;--r2:13"><g clip-path="url(#gc)"><path fill="#E9202A" d="M 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482 C 518,425 516,358 540,318 C 554,302 572,316 592,326 C 632,344 662,308 661,270 C 660,230 624,202 586,220 C 568,228 548,240 538,222 C 524,192 528,145 538,105 L 140,105 Z"/><path fill="none" d="M 236,314 C 276,317 293,342 300,373"/></g></g>
+        </g>
+        <g class="orig" clip-path="url(#gc)">
+          <rect x="0" y="0" width="1000" height="1000" fill="#FAC903"/>
+          <path d="M 562,885 C 574,820 573,755 552,725 C 538,710 520,722 502,732 C 462,748 430,715 432,676 C 434,635 468,608 505,625 C 522,633 542,642 553,626 C 575,585 568,530 540,482 L 920,440 L 920,920 Z" fill="#214198"/>
+          <path d="M 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454 L 920,80 L 500,80 Z" fill="#22A94B"/>
+          <path d="M 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482 C 518,425 516,358 540,318 C 554,302 572,316 592,326 C 632,344 662,308 661,270 C 660,230 624,202 586,220 C 568,228 548,240 538,222 C 524,192 528,145 538,105 L 140,105 Z" fill="#E9202A"/>
+          <g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 538,105 C 528,145 524,192 538,222 C 548,240 568,228 586,220 C 624,202 660,230 661,270 C 662,308 632,344 592,326 C 572,316 554,302 540,318 C 516,358 518,425 540,482"/>
+            <path d="M 140,510 C 205,510 268,498 292,476 C 306,462 290,444 278,425 C 258,392 292,360 335,365 C 378,370 404,405 388,442 C 378,465 372,482 396,496 C 440,520 492,508 540,482"/>
+            <path d="M 540,482 C 582,462 635,446 672,466 C 692,477 690,498 679,518 C 660,552 682,592 732,594 C 780,596 812,555 796,522 C 786,502 764,490 774,475 C 788,458 825,456 855,454"/>
+            <path d="M 540,482 C 568,530 575,585 553,626 C 542,642 522,633 505,625 C 468,608 434,635 432,676 C 430,715 462,748 502,732 C 520,722 538,710 552,725 C 573,755 574,820 562,885"/>
+            <path d="M 236,314 C 276,317 293,342 300,373"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="title">
+      <span class="lab">Boxing for autism awareness</span>
+      <h1 class="fit wide"><span class="ln">Fight for <em>awareness.</em></span></h1>
+      <h1 class="fit narrow"><span class="ln">Fight for</span><span class="ln"><em>awareness.</em></span></h1>
+      <span class="meta">Sustainable City Plaza, Dubai · January 2027 · Free entry</span>
+      <div class="fed"><img src="assets/logos/uae-boxing-federation-white.svg" alt=""><span>With the<br>UAE Boxing Federation</span></div>
+    </div>
+    <div class="cue" aria-hidden="true"><span class="lab">Scroll</span><i></i></div>
+    <div class="everyone" aria-hidden="true">Everyone in.</div>
+  </div>
+</section>
+
+<!-- 2. THE FEDERATION -->
+<section class="fedsec" id="federation">
+  <div class="mark" data-focus><img src="assets/logos/uae-boxing-federation-white.svg" alt="UAE Boxing Federation"></div>
+  <div class="txt" data-focus>
+    <span class="lab">With the</span>
+    <h2 class="fit"><span class="ln">UAE Boxing</span><span class="ln"><em>Federation.</em></span></h2>
+    <p>Fight for Awareness is held with the UAE Boxing Federation.</p>
+    <p style="color:var(--dim)">A WBC Youth World title fight for one of our own, on home soil.</p>
+  </div>
+</section>
+
+<!-- 3. THE BRIEF -->
+<section class="brief" id="brief">
+  <div class="txt" data-focus>
+    <span class="lab">The fight</span>
+    <h2 class="fit"><span class="ln">Some fights are</span><span class="ln">bigger than</span><span class="ln"><em>the ring.</em></span></h2>
+    <p>Raising awareness for the unseen challenges faced by people on the autism spectrum.</p>
+    <p>One night of boxing at <b>Sustainable City Plaza, Dubai</b>, with the <b>UAE Boxing Federation</b>: a <b>WBC Youth World title</b> fight, <b>Noaah</b> live, and nine minutes turned down for two fighters on the autism spectrum. <b>Entry is free.</b></p>
+    <div class="pills"><a class="pill ring" href="#tickets">Free tickets ↓</a></div>
+  </div>
+  <div class="portrait" data-par><img class="photo" src="assets/photos/ammar-walkout.jpg" alt="Ammar “Young Wolf” Tayel walking out before a fight"></div>
+</section>
+
+<!-- 3. THE PLAZA -->
+<section class="scene" id="plaza" data-scene>
+  <div class="sticky">
+    <img src="assets/photos/plaza.jpg" alt="Sustainable City Plaza, Dubai, set up with a ring">
+    <div class="say">
+      <span class="lab">The venue</span>
+      <h2 class="fit"><span class="ln">Sustainable</span><span class="ln">City Plaza.</span></h2>
+      <span class="lab">Dubai · January 2027</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4. THE CAUSE -->
+<section id="cause">
+  <div class="opener">
+    <span class="lab" data-focus>The cause</span>
+    <h2 class="fit" data-focus><span class="ln">A fight night is</span><span class="ln">built on everything</span><span class="ln">that <em>makes it hard.</em></span></h2>
+    <p data-focus>Spaces that feel ordinary to some can be overwhelming to people on the autism spectrum.</p>
+  </div>
+  <div class="stagger">
+    <div class="it" data-focus><span class="lab">Sound</span><h3>Noise.</h3><p>What is background noise to one person can overwhelm another.</p></div>
+    <div class="it" data-focus><span class="lab">Light</span><h3>Flashing lights.</h3><p>Bright, flashing lights can make a space hard to be in.</p></div>
+    <div class="it" data-focus><span class="lab">Crowds</span><h3>A full room.</h3><p>A full room can be more than it looks from the outside.</p></div>
+    <div class="it" data-focus><span class="lab">Taking part</span><h3>Every way in.</h3><p>Not everyone takes part the same way. Everyone should be able to.</p></div>
+  </div>
+  <div class="statement"><p data-focus>Inclusion begins when we make <b>space for everyone.</b></p></div>
+</section>
+
+<!-- 5. THE MAIN EVENT -->
+<section class="scene" id="main" data-scene>
+  <div class="sticky">
+    <div class="txt">
+      <span class="lab step" data-at="0">The main event</span>
+      <h2 class="fit step" data-at="0"><span class="ln">One of</span><span class="ln"><em>our own.</em></span></h2>
+      <div class="name step" data-at=".3"><img src="assets/logos/young-wolf-white.svg" alt="">Ammar “Young Wolf” Tayel</div>
+      <div class="pills step" data-at=".5"><span class="pill">WBC Youth World title</span><span class="pill ring">Sanctioned by the WBC</span></div>
+      <p class="lead step" data-at=".65">A shot at becoming the first Emirati champion.</p>
+    </div>
+    <div class="shot"><img class="photo" id="mainPhoto" src="assets/photos/ammar-guard.jpg" alt="Ammar “Young Wolf” Tayel in the ring, gloves up"></div>
+  </div>
+</section>
+
+<!-- 6. THE STRIP -->
+<section class="scene" id="strip" data-scene aria-label="Ammar “Young Wolf” Tayel">
+  <div class="sticky">
+    <div class="track" id="track">
+      <div class="cap"><span class="lab">Young Wolf</span><h3>A WBC Youth World title fight.</h3></div>
+      <figure><img class="photo" src="assets/photos/ammar-wink.jpg" alt="Ammar Tayel in the ring"></figure>
+      <div class="cap"><span class="lab">The title</span><h3>Sanctioned by <em>the WBC.</em></h3></div>
+      <figure><img class="photo" src="assets/photos/ammar-back.jpg" alt="Ammar Tayel's Young Wolf waistband"></figure>
+      <div class="cap"><span class="lab">The shot</span><h3>On home <em>soil.</em></h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. THE NINE MINUTES -->
+<section class="scene" id="quiet" data-scene>
+  <div class="sticky">
+    <span class="lab">The nine minutes</span>
+    <div class="timer" id="timer" aria-hidden="true">9:00</div>
+    <svg class="flat" id="flat" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <div class="qrow">
+      <h2 class="fit"><span class="ln">Nine minutes.</span><span class="ln"><em>Turned down.</em></span></h2>
+      <div class="t">
+        <p>Lights, sound and crowd brought down for two fighters on the autism spectrum, from their walkout to the final bell.</p>
+        <p style="color:var(--dim)">Volunteers guide the audience, and on-screen messaging invites everyone to keep the noise down until the final bell.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sheet">
+<!-- 8. THE NIGHT -->
+<section id="night">
+  <span class="lab" data-focus>The night</span>
+  <h2 class="fit" data-focus><span class="ln">Everyone <em>in.</em></span></h2>
+  <div class="rows">
+    <div class="row" data-focus><span class="lab">When</span><div class="disp">January 2027.</div><p>Date announced soon.</p></div>
+    <div class="row" data-focus><span class="lab">Where</span><div class="disp">Sustainable City Plaza.</div><p>Dubai.</p></div>
+    <div class="row" data-focus><span class="lab">Main event</span><div class="disp">Young Wolf.</div><p>Ammar Tayel, WBC Youth World title.</p></div>
+    <div class="row" data-focus><span class="lab">With</span><div class="disp">UAE Boxing Federation.</div><p>Part of the night.</p></div>
+    <div class="row" data-focus><span class="lab">Live music</span><div class="disp">Noaah.</div><p>Performing on the night.</p></div>
+    <div class="row" data-focus><span class="lab">Entry</span><div class="disp">Free.</div><p>Tickets going live soon.</p></div>
+  </div>
+</section>
+
+<!-- TICKETS: swap "Sign-up opens soon" for the sign-up link or form once it exists. -->
+<section id="tickets">
+  <div class="l" data-focus>
+    <span class="lab">Tickets</span>
+    <h2 class="fit"><span class="ln">Free tickets.</span><span class="ln"><em>Going live soon.</em></span></h2>
+    <p>Entry is free. Follow us to be first in when sign-up opens.</p>
+    <div class="pills">
+      <a class="pill" href="https://www.instagram.com/awarenessfight/" target="_blank" rel="noopener">Follow @awarenessfight</a>
+      <span class="pill off" aria-disabled="true">Sign-up opens soon</span>
+    </div>
+  </div>
+  <img class="glv" src="assets/tffa-glove.svg" alt="" data-focus>
+</section>
+</div>
+
+<!-- 9. PARTNERS (the one moving strip on the page) -->
+<section class="partners" aria-label="Partners">
+  <span class="lab">With</span>
+  <div class="logos"><div class="strip">
+    <div class="set">
+      <img class="tall" src="assets/logos/uae-boxing-federation-white.svg" alt="UAE Boxing Federation">
+      <img src="assets/logos/poundrr-white.svg" alt="POUNDRR">
+      <img src="assets/logos/rbl-white.svg" alt="Royal Boxing League">
+      <img class="tall" src="assets/logos/young-wolf-white.svg" alt="Young Wolf">
+    </div>
+    <div class="set" aria-hidden="true">
+      <img class="tall" src="assets/logos/uae-boxing-federation-white.svg" alt="">
+      <img src="assets/logos/poundrr-white.svg" alt="">
+      <img src="assets/logos/rbl-white.svg" alt="">
+      <img class="tall" src="assets/logos/young-wolf-white.svg" alt="">
+    </div>
+    <div class="set" aria-hidden="true">
+      <img class="tall" src="assets/logos/uae-boxing-federation-white.svg" alt="">
+      <img src="assets/logos/poundrr-white.svg" alt="">
+      <img src="assets/logos/rbl-white.svg" alt="">
+      <img class="tall" src="assets/logos/young-wolf-white.svg" alt="">
+    </div>
+    <div class="set" aria-hidden="true">
+      <img class="tall" src="assets/logos/uae-boxing-federation-white.svg" alt="">
+      <img src="assets/logos/poundrr-white.svg" alt="">
+      <img src="assets/logos/rbl-white.svg" alt="">
+      <img class="tall" src="assets/logos/young-wolf-white.svg" alt="">
+    </div>
+  </div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="disp fit" aria-label="Fight for Awareness."><span class="ln">Fight for <em>awareness.</em></span></div>
+  <div class="row2">
+    <span>Sustainable City Plaza, Dubai · January 2027</span>
+    <span><a href="https://www.instagram.com/awarenessfight/" target="_blank" rel="noopener">@awarenessfight</a> · <a href="https://www.instagram.com/poundrrofficial/" target="_blank" rel="noopener">@poundrrofficial</a></span>
+  </div>
+</footer>
+
+<!-- Smooth scrolling (same library as the reference). If it fails to load, the page works with normal scrolling. -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script>
+addEventListener("DOMContentLoaded",function(){
+  var doc=document.documentElement, body=document.body;
+  var clamp=function(v){return v<0?0:v>1?1:v};
+  var ease=function(t){return 1-Math.pow(1-t,3)};
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+
+  /* Stacks: fit every line of a .fit to its box width (TFFA rule: lines of a stack justified to one width) */
+  function fit(){
+    $$(".fit").forEach(function(el){
+      var W=el.clientWidth; if(!W) return;
+      el.querySelectorAll(".ln").forEach(function(ln){
+        ln.style.fontSize="100px";
+        ln.style.fontSize=(100*W/ln.getBoundingClientRect().width).toFixed(2)+"px";
+      });
+    });
+  }
+
+  var intro=$("#intro"), plaza=$("#plaza"), main=$("#main"), strip=$("#strip"), quiet=$("#quiet"),
+      track=$("#track"), timer=$("#timer"), flat=$("#flat path"), flatSvg=$("#flat"), mainPhoto=$("#mainPhoto");
+  var steps=$$("#main .step"), focus=$$("[data-focus]"), pars=$$("[data-par]"), stripImgs=$$("#strip .photo");
+  var chapLinks=$$("#chap a"), chapters=chapLinks.map(function(a){return $(a.getAttribute("href"))});
+  var P={q:0};
+
+  function prog(el){var r=el.getBoundingClientRect(),h=r.height-innerHeight;return h>0?clamp(-r.top/h):(r.top<innerHeight?1:0)}
+  function inView(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+
+  /* Calm mode: your choice is remembered; with no choice yet, follow the device's reduced-motion setting */
+  var btn=$("#calm"), calm=matchMedia("(prefers-reduced-motion: reduce)").matches, lenis=null;
+  try{var s=localStorage.getItem("tffa-calm");if(s!==null)calm=s==="1"}catch(e){}
+  function setCalm(on,save){
+    calm=on; doc.classList.toggle("calm-on",on); btn.setAttribute("aria-pressed",on);
+    if(save)try{localStorage.setItem("tffa-calm",on?"1":"0")}catch(e){}
+    if(lenis&&on){lenis.destroy();lenis=null}
+    if(!lenis&&!on&&window.Lenis){lenis=new Lenis({lerp:.09})}
+    layout(); tick();
+  }
+  btn.onclick=function(){setCalm(!calm,true)};
+
+  /* The strip's section is as tall as the sideways distance it travels */
+  function layout(){
+    fit();
+    strip.style.height=calm?"":(track.scrollWidth-innerWidth+innerHeight)+"px";
+  }
+
+  var lastQ=-1;
+  function tick(){
+    var vh=innerHeight;
+    /* Opening film */
+    var p=calm?1:prog(intro), a=ease(clamp((p-.03)/.5)), t=ease(clamp((p-.56)/.24));
+    intro.style.setProperty("--p",p.toFixed(4));
+    intro.style.setProperty("--k",(1-a).toFixed(4));
+    intro.style.setProperty("--fi",clamp(.3+p/.06).toFixed(3));
+    intro.style.setProperty("--t",t.toFixed(4));
+    intro.classList.toggle("locked",a>.995);
+
+    /* Plaza */
+    plaza.style.setProperty("--p",(calm?1:prog(plaza)).toFixed(4));
+
+    /* Main event: story steps, colour comes in at the end */
+    var pm=calm?1:prog(main);
+    main.style.setProperty("--p",pm.toFixed(4));
+    steps.forEach(function(s){s.classList.toggle("on",pm>=+s.dataset.at)});
+    mainPhoto.style.setProperty("--g",(1-clamp((pm-.62)/.3)).toFixed(3));
+
+    /* Strip: sideways, each photo takes its colour at the centre */
+    var ps=calm?0:prog(strip);
+    track.style.transform=calm?"":"translate3d("+(-ps*(track.scrollWidth-innerWidth)).toFixed(1)+"px,0,0)";
+    stripImgs.forEach(function(im){
+      var r=im.getBoundingClientRect(), d=Math.abs(r.left+r.width/2-innerWidth/2)/(innerWidth/2);
+      im.style.setProperty("--g",calm?0:clamp(d*1.4-.2).toFixed(3));
+    });
+
+    /* Nine minutes */
+    var pq=P.q=calm?1:prog(quiet);
+    quiet.style.setProperty("--p",pq.toFixed(4));
+    var sec=Math.round((1-clamp(pq/.85))*540);
+    if(sec!==lastQ){timer.textContent=calm?"9:00":Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);lastQ=sec}
+
+    /* Focus reveal */
+    focus.forEach(function(el){
+      if(calm){el.style.removeProperty("--f");return}
+      var r=el.getBoundingClientRect(), c=(r.top+Math.min(r.height,vh)/2)/vh;
+      var fin=clamp((1.02-c)/.24), fout=clamp((c+.02)/.24);
+      el.style.setProperty("--fin",fin.toFixed(3));
+      el.style.setProperty("--f",Math.min(fin,fout).toFixed(3));
+    });
+    pars.forEach(function(el){
+      var r=el.getBoundingClientRect(); el.style.setProperty("--par",calm?0:((r.top+r.height/2-vh/2)*-.12).toFixed(1));
+    });
+
+    /* Chapter index */
+    var mid=vh/2;
+    var on=-1; chapters.forEach(function(el,i){if(el.getBoundingClientRect().top<=mid)on=i});
+    chapLinks.forEach(function(l,i){l.classList.toggle("on",i===on)});
+  }
+
+  /* The noise line in the nine minutes goes flat */
+  var t0=performance.now();
+  function frame(now){
+    if(lenis) lenis.raf(now);
+    var W=flatSvg.clientWidth,H=flatSvg.clientHeight;
+    if(W&&(calm||inView(quiet))){
+      var q=calm?0:1-clamp(P.q/.85), amp=q*q*46, sp=.6+q*5, tt=(now-t0)/1000, d="";
+      flatSvg.setAttribute("viewBox","0 0 "+W+" "+H);
+      for(var i=0;i<=48;i++){var x=W*i/48,y=H/2+Math.sin(i*.5+tt*sp)*amp*Math.sin(Math.PI*i/48);d+=(i?"L":"M")+x.toFixed(1)+","+y.toFixed(1)}
+      flat.setAttribute("d",d);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  $$('a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){if(lenis){e.preventDefault();lenis.scrollTo(a.getAttribute("href"))}})});
+  addEventListener("scroll",tick,{passive:true});
+  addEventListener("resize",function(){layout();tick()});
+  setCalm(calm,false);
+  (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){layout();tick()});
+  addEventListener("load",function(){layout();tick()});
+  requestAnimationFrame(frame);
+});
+</script>
+</body>
+</html>
